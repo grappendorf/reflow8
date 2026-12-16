@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter 5 – Outputs</title>
+<link rel="stylesheet" href="../../css/handbook.css">
+</head>
+<body>
+<main>
+<section class="kapitel" data-nr="5" data-titel="Outputs" data-kurztitel="Outputs">
+  <p>The mixer has three output buses with their own processing: the main mix MAIN and the two monitor mixes MON 1 and MON 2. In addition there is the headphone output. This chapter explains what they are for and what can be set.</p>
+
+  <h2>Main mix and monitors</h2>
+  <p>The <strong>main mix</strong> is the mix for the audience. It comes out of the XLR sockets MAIN L and R. All input channels flow into it at the level of their large fader, together with the returns of the effects.</p>
+  <p>A <strong>monitor mix</strong> is a second, separate mix of the same inputs. On stage it lets every musician hear what they need: the singer a lot of their own voice, the guitarist more guitar. The sends MON 1 and MON 2 of each channel set the shares (chapter 4). The finished mixes come out of the sockets MONITOR SEND 1 and 2.</p>
+  <p>In the window the three outputs stand to the right of the effects, in the order MON 1, MON 2, MAIN.</p>
+
+  <h2>The output strip</h2>
+  <figure class="abbildung">
+    <img class="screenshot hoch" src="../img/screens/detail-main.png" alt="Unfolded output MAIN">
+    <figcaption>The main mix unfolded: equalizer, output controls, input levels and the fader on the right</figcaption>
+  </figure>
+  <h3 class="system">The fader</h3>
+  <p>The fader of an output is its overall volume. It acts on the finished mix of this bus. Its counterpart on the mixer is the large MAIN knob, which always applies to the bus currently selected. Its ring of lights shows the position. If you change the level in the app, the ring on the device follows.</p>
+
+  <h3 class="system">MUTE</h3>
+  <p><span class="knopf">MUTE</span> silences the whole output.</p>
+
+  <h3 class="system">Choosing the level meter</h3>
+  <p>The mixer only ever provides the level for one output (chapter 3). The small button <span class="knopf">▮▮</span> in the header of the strip, called <span class="knopf">METER</span> in the unfolded view, switches the meter to this output.</p>
+
+  <h2>The 9-band equalizer</h2>
+  <p>Each of the three outputs has a <strong>graphic equalizer</strong> with nine fixed bands: 62, 125, 250 and 500 hertz, and 1, 2, 4, 8 and 16 kilohertz. Each band can be raised or lowered by up to 15 dB.</p>
+  <figure class="abbildung">
+    <img class="screenshot" src="../img/screens/geq-sliders.png" alt="Nine vertical sliders of the graphic equalizer">
+    <figcaption>The nine bands: the bar fills from the centre line</figcaption>
+  </figure>
+  <p>Unlike the equalizer of an input, it does not shape a single source but adapts the whole mix to speakers and room. If a room booms at low notes, lower 125 or 250 hertz. If the speakers sound harsh, take away a little at 4 kilohertz.</p>
+  <p>On a monitor mix it has a second job: it fights <strong>feedback</strong>. If a monitor whistles because the microphone picks it up again, lower the band in which the whistling lies.</p>
+  <p>The channel strip has nine small sliders, the unfolded view large ones with numbers. There you can also drag the points in the graph up and down. A double-click sets a band to 0 dB, <span class="knopf">Reset EQ to 0 dB</span> makes all nine flat.</p>
+
+  <h2>Limiter, balance and delay</h2>
+  <h3 class="system">Limiter</h3>
+  <p>The <strong>limiter</strong> is a safety limit for the output. It lets nothing through that is louder than the threshold you set, adjustable from −30 to 0 dB. At 0 dB it practically does nothing. The lower the threshold, the earlier and more often it limits. It protects speakers and ears from sudden peaks, for example when a microphone is dropped.</p>
+  <p>A limiter is not a volume control. If it works all the time, the mix sounds flat and squeezed. In that case the mix is too loud as a whole, and the fader should come down.</p>
+
+  <h3 class="system">Balance</h3>
+  <p>Only the main mix has <span class="knopf">Balance</span>. The knob shifts the finished stereo mix to the left or right, for example when one speaker is further away than the other.</p>
+
+  <h3 class="system">Delay</h3>
+  <p><span class="knopf">Delay</span> holds an output back by some milliseconds. You need this when speakers are at different distances from the listener, so that the sound of all speakers arrives at the same time. Sound travels about 34 centimetres in one millisecond.</p>
+  <aside class="kasten">
+    <div class="kasten-titel">Note</div>
+    <p>The delay has not been tested on the device. The mixer knows this value and reports it, but the manufacturer’s phone app only displays it and does not set it. You can tell whether the mixer accepts a change from the app by whether the knob keeps its value.</p>
+  </aside>
+
+  <h2>The inputs of an output</h2>
+  <p>The unfolded view of an output shows all seven inputs at the bottom, with their level into exactly this bus. For MAIN these are the large faders, for MON 1 and MON 2 the monitor sends. This way you set up a complete monitor mix in one place instead of going through seven channel strips.</p>
+  <figure class="abbildung">
+    <img class="screenshot hoch" src="../img/screens/detail-monitor.png" alt="Unfolded monitor mix with seven input levels">
+    <figcaption>Monitor 1 unfolded: at the bottom, the mix of this monitor</figcaption>
+  </figure>
+
+  <h2>The headphones</h2>
+  <p>The slider <span class="knopf">Phones</span> in the top bar is the volume of the headphone socket. On the mixer this is the PHONES knob. Two settings decide what you hear on the headphones (chapter 8): the source, main mix or monitor, and whether it is tapped before or after the fader.</p>
+  <aside class="kasten">
+    <div class="kasten-titel">Note</div>
+    <p>The manufacturer’s phone app does not set the headphone volume remotely. This app does, using the same command that the mixer itself reports when you turn the PHONES knob on the device.</p>
+  </aside>
+
+  <h2>Key points</h2>
+  <ul class="zusammenfassung">
+    <li>MAIN is the mix for the audience, MON 1 and MON 2 are separate mixes for the stage.</li>
+    <li>The 9-band equalizer adapts the mix to room and speakers and helps against whistling.</li>
+    <li>The limiter is a protection, not a volume control.</li>
+    <li>The unfolded view shows the whole mix of an output in one place.</li>
+    <li><span class="knopf">Phones</span> in the top bar sets the headphones.</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

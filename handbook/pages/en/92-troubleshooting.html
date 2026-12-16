@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appendix – Troubleshooting</title>
+<link rel="stylesheet" href="../../css/handbook.css">
+</head>
+<body>
+<main>
+<section class="anhang referenz" data-kurztitel="Appendix {{buchstabe}} · Troubleshooting">
+  <h1><span class="buchstabe">{{buchstabe}}</span>Troubleshooting</h1>
+
+  <h3>“Mixer not reachable – trying again …”</h3>
+  <p>The app does not find the mixer or cannot get through. Check one after the other: Is the mixer switched on? Is the manufacturer’s phone app still running? It occupies the connection, so close it. Is the mixer within range? Is Bluetooth switched on at the computer? The app keeps trying by itself, you do not have to click anything.</p>
+
+  <h3>The card “Pairing needed” appears</h3>
+  <p>The mixer does not know the computer, or no longer knows it, usually because the phone has been paired in the meantime. Press MENU on the mixer, choose Bluetooth pairing, confirm PAIR APP. The app then connects on its own. See chapter 2.</p>
+
+  <h3>A PIN prompt for “FLOW 8 Audio” appears</h3>
+  <p>This is the music side of the mixer and has nothing to do with the control. Close the prompt without entering anything. The app only connects to “FLOW 8 LE”.</p>
+
+  <h3>A control jumps back to the old value</h3>
+  <p>The mixer did not confirm the change. The top bar then says “The mixer did not confirm some changes”. This can happen when the radio connection is weak. Try again and reduce the distance to the mixer. If one particular control never has an effect, the mixer does not accept this value remotely.</p>
+
+  <h3>The OFFSET/CLIP lights on the mixer are lit</h3>
+  <p>Either the input is overloading, then the gain is too high. Or the fader on the device is in a different position than the level that really applies. The second case is normal after you have moved a fader in the app or loaded a snapshot. Push the fader on the device to the value in the app, and the light goes out.</p>
+
+  <h3>An output shows no level</h3>
+  <p>The mixer provides the level for only one output at a time. Switch the meter to the output you want with <span class="knopf">▮▮</span>. See chapter 3.</p>
+
+  <h3>The new channel name is not on the mixer’s display</h3>
+  <p>The display only shows the fixed labels of the inputs. The names are stored in the mixer all the same and appear in this app and in the phone app.</p>
+
+  <h3>A microphone stays silent</h3>
+  <p>Condenser microphones need 48 V, and only channels 1 and 2 provide it. Also check gain, fader, <span class="knopf">MUTE</span> on the channel and on the output, and whether ALL MUTE is active on the device: the display is then lit in red.</p>
+
+  <h3>No icon in the tray</h3>
+  <p>The app needs a panel with a system tray, as KDE Plasma has it. Without one the app still runs. Closing the window then quits it, and the mini fader is not available.</p>
+
+  <h3>The app appears in the wrong language</h3>
+  <p>The app takes the language from the system settings when it starts. After a change there, log in again and restart the app. See chapter 2.</p>
+
+  <h3>The phone app no longer finds the mixer</h3>
+  <p>As long as the desktop app is running, even if only in the tray, it holds the connection. Quit it from the tray menu or click <span class="knopf">Disconnect</span> in the window.</p>
+
+  <h3>Taking a closer look</h3>
+  <p>If you start the app in a terminal with an environment variable, it logs what happens on the Bluetooth connection:</p>
+<pre class="prompt befehl">REFLOW8_LOG=debug ~/Applications/Reflow8.AppImage</pre>
+  <p>Quit the running app first, otherwise the command only brings its window to the front.</p>
+
+  <h3>Files of the app</h3>
+  <table>
+    <thead><tr><th>File</th><th>Content</th></tr></thead>
+    <tbody>
+      <tr><td><code>~/Applications/Reflow8.AppImage</code></td><td>The program</td></tr>
+      <tr><td><code>~/.local/share/applications/reflow8.desktop</code></td><td>The entry in the start menu</td></tr>
+      <tr><td><code>~/.config/autostart/reflow8.desktop</code></td><td>The autostart entry, if switched on</td></tr>
+      <tr><td><code>~/.config/flow8-pc-controller/client-id.txt</code></td><td>The identity with which this computer signs in to the mixer. If it is deleted, you have to pair again.</td></tr>
+      <tr><td><code>~/.config/reflow8/paired</code></td><td>A marker: there has been a connection to the mixer before. It triggers the automatic connection at the start.</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+</body>
+</html>

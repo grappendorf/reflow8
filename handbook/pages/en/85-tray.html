@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter 9 – Tray and mini fader</title>
+<link rel="stylesheet" href="../../css/handbook.css">
+</head>
+<body>
+<main>
+<section class="kapitel" data-nr="9" data-titel="Tray and mini fader" data-kurztitel="Tray">
+  <p>The app does not have to be open as a large window. It sits as an icon in the <strong>tray</strong>, the area of the panel next to the clock, and keeps the volume of the main mix at hand.</p>
+
+  <h2>The icon in the tray</h2>
+  <p>As long as the app is running, the panel shows its icon: three small faders. It reacts to the mouse:</p>
+  <table class="zusammen">
+    <thead><tr><th>Action</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td>Left click</td><td>Opens or closes the mini fader.</td></tr>
+      <tr><td>Middle click</td><td>Mutes the main mix or turns it on again.</td></tr>
+      <tr><td>Mouse wheel over the icon</td><td>Makes the main mix louder or quieter.</td></tr>
+      <tr><td>Right click</td><td>Opens the menu.</td></tr>
+      <tr><td>Hold the mouse over it</td><td>Shows the state of the connection and the level of the main mix.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The menu</h2>
+  <table class="zusammen">
+    <thead><tr><th>Entry</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td><span class="knopf">Open mixer window</span></td><td>Brings the large window to the front.</td></tr>
+      <tr><td><span class="knopf">Mini fader (Main)</span></td><td>Opens or closes the mini fader.</td></tr>
+      <tr><td><span class="knopf">Mute main</span></td><td>Mutes the main mix. A tick shows that it is muted.</td></tr>
+      <tr><td><span class="knopf">Start at login (in the tray)</span></td><td>The same switch as in chapter 8.</td></tr>
+      <tr><td><span class="knopf">Quit</span></td><td>Signs the app off from the mixer and closes it completely.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The mini fader</h2>
+  <figure class="abbildung">
+    <img class="screenshot schmal" src="../img/screens/mini-fader.png" alt="Mini fader with fader, level, mute and open mixer">
+    <figcaption>The mini fader: fader and level of the main mix, MUTE below</figcaption>
+  </figure>
+  <p>The mini fader is a narrow window with the essentials: the fader of the main mix, its level meter, the switch <span class="knopf">MUTE</span> and the button <span class="knopf">Open mixer</span>. A dot at the top right shows whether the app is connected. It opens right above the icon, over the panel, and stays on top of all other windows.</p>
+  <p>To close it, click beside it, click the icon again or press <kbd>Esc</kbd>. The fader works as in the large window, including mouse wheel and double-click.</p>
+  <aside class="kasten">
+    <div class="kasten-titel">Note</div>
+    <p>The level meter in the mini fader only moves when the meter is switched to the main mix (chapter 3). If it is switched to a monitor or effect, the meter is missing.</p>
+  </aside>
+
+  <h2>Closing is not quitting</h2>
+  <p>Closing the large window does not quit the app. It stays in the tray and connected to the mixer. To quit it completely, use the menu entry <span class="knopf">Quit</span>.</p>
+  <p>This has a consequence: as long as the icon sits in the tray, the app holds the connection to the mixer. If you want to use the phone app, you first have to quit the desktop app or click <span class="knopf">Disconnect</span> in the large window.</p>
+  <p>If the app finds no tray, for example on a desktop without a panel, closing the window quits the app as usual.</p>
+
+  <h2>Starting with the desktop</h2>
+  <p>With the switch “Start at login” the app creates an autostart entry. After you log in to the desktop it is then already running, without a window, only as an icon. It connects to the mixer by itself as soon as the mixer is switched on. The entry then also appears in the KDE system settings under “Autostart” and can be removed there like any other.</p>
+
+  <h2>Key points</h2>
+  <ul class="zusammenfassung">
+    <li>A left click on the tray icon opens the mini fader for the main mix.</li>
+    <li>A middle click mutes, the mouse wheel sets the volume.</li>
+    <li>Closing the large window only puts the app into the tray.</li>
+    <li>As long as the app is running, the phone app cannot use the mixer.</li>
+    <li>If you like, the app starts with the desktop and appears only in the tray.</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

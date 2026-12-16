@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter 2 – Installing and connecting</title>
+<link rel="stylesheet" href="../../css/handbook.css">
+</head>
+<body>
+<main>
+<section class="kapitel" data-nr="2" data-titel="Installing and connecting" data-kurztitel="Installing">
+  <p>In this chapter the app comes to your computer, and you pair it with the mixer once. After that it connects by itself.</p>
+
+  <h2>Requirements</h2>
+  <ul class="checkliste">
+    <li>Linux with KDE Plasma. The app was built and tried out on Arch Linux with Wayland.</li>
+    <li>A Bluetooth adapter in the computer that supports Bluetooth Low Energy. Every adapter from Bluetooth 4.0 on does.</li>
+    <li>The Bluetooth service of the system is running. You can tell by the Bluetooth icon in the panel.</li>
+    <li>The mixer is switched on and within range. The manufacturer states up to twelve metres without obstacles.</li>
+  </ul>
+
+  <h2>Installing the app</h2>
+  <p>The app is built from source. The project folder contains scripts for this in the directory <code>scripts</code>:</p>
+  <table class="zusammen">
+    <thead><tr><th>Script</th><th>Task</th></tr></thead>
+    <tbody>
+      <tr><td><code>scripts/install.sh</code></td><td>Copies the app as an <strong>AppImage</strong> to <code>~/Applications/Reflow8.AppImage</code> and creates the entry “Reflow 8” in the start menu together with its icon. Builds the AppImage first if there is none yet.</td></tr>
+      <tr><td><code>scripts/install.sh --uninstall</code></td><td>Removes the AppImage, start menu entry and icon again.</td></tr>
+      <tr><td><code>scripts/build.sh</code></td><td>Only builds the AppImage, as <code>dist-appimage/Reflow8.AppImage</code>.</td></tr>
+      <tr><td><code>scripts/start.sh</code></td><td>Starts the app straight from the project, without installing it. With <code>dev</code> after it, the app runs in development mode.</td></tr>
+      <tr><td><code>scripts/handbook.sh</code></td><td>Builds this handbook as a PDF.</td></tr>
+    </tbody>
+  </table>
+  <p>For everyday use, one command is enough:</p>
+<pre class="prompt befehl">scripts/install.sh</pre>
+  <p>To build the app, the computer needs Rust, Node.js with pnpm and the development packages of WebKitGTK. An AppImage is a single program file that brings along everything it needs. After the installation you start the app from the start menu like any other program.</p>
+
+  <h2>The language</h2>
+  <p>The app follows the language of your system. If the system is set to German, the app appears in German, otherwise in English. There is no switch for it inside the app. To start it once in the other language, set the language in front of the command:</p>
+<pre class="prompt befehl">LANGUAGE=en ~/Applications/Reflow8.AppImage</pre>
+  <p>Quit the running app first, otherwise the command only brings its window to the front. This handbook exists in English only.</p>
+
+  <h2>Pairing for the first time</h2>
+  <p>The mixer only lets devices control it that it knows. So the first time, you introduce the computer to it:</p>
+  <ol class="schritte">
+    <li>Close the manufacturer’s phone app if it is running.</li>
+    <li>Press the MENU button on the mixer.</li>
+    <li>Turn SELECT/ADJUST to the entry for Bluetooth pairing and press the knob.</li>
+    <li>Choose PAIR APP and press the knob again. The mixer now waits for an app for about a minute.</li>
+    <li>Click <span class="knopf">Connect</span> in the app.</li>
+  </ol>
+  <p>The app shows the progress in four steps: <span class="knopf">Search</span>, <span class="knopf">Connect</span>, <span class="knopf">Sign in</span>, <span class="knopf">Read state</span>. Afterwards the top bar says “Connected”, the channel strips light up, and the APP light on the mixer stays on.</p>
+  <figure class="abbildung">
+    <img class="screenshot" src="../img/screens/connecting.png" alt="Top bar with four steps while connecting">
+    <figcaption>While connecting: two steps are done, the third is running</figcaption>
+  </figure>
+  <aside class="kasten">
+    <div class="kasten-titel">Note</div>
+    <p>The system does not ask for a PIN when pairing. If a PIN prompt for a device named “FLOW 8 Audio” appears anyway, close it without entering anything. That is the music side of the mixer, which the app has nothing to do with.</p>
+  </aside>
+
+  <h2>After that: connected by itself</h2>
+  <p>Once a connection has worked, the app remembers it. From then on it connects at every start without a click. If the mixer is still switched off, the app waits and tries again every few seconds. The top bar then says “Mixer not reachable – trying again …”. As soon as the mixer is there, it continues.</p>
+  <p>The same happens when the connection breaks during use, for example because the mixer was off for a moment. <span class="knopf">Cancel</span> or <span class="knopf">Disconnect</span> stops the attempts. The app then stays disconnected until you click <span class="knopf">Connect</span> again.</p>
+
+  <h2>When the mixer has forgotten the computer</h2>
+  <p>If another device has been paired in the meantime, such as the phone, the mixer turns the computer away when it signs in. The app notices this and shows a card titled “Pairing needed”.</p>
+  <figure class="abbildung">
+    <img class="screenshot schmal" src="../img/screens/pairing.png" alt="Card Pairing needed with four steps">
+    <figcaption>The app says what to do at the mixer and keeps trying</figcaption>
+  </figure>
+  <p>Go through the steps at the mixer: MENU, PAIRING, PAIR APP, confirm. You do not have to click anything. The app keeps knocking and connects as soon as the mixer is in pairing mode.</p>
+  <aside class="kasten tipp">
+    <div class="kasten-titel">Tip</div>
+    <p>As far as we have observed, a newly paired device replaces the previous one. So if you switch between the phone app and the desktop app, you pair again after each switch.</p>
+  </aside>
+
+  <h2>Only one window</h2>
+  <p>The app runs only once. Starting it a second time merely brings the running window to the front. This way two programs never fight over the one connection to the mixer.</p>
+  <p>When you quit, the app signs off from the mixer cleanly. Should it ever crash and leave the connection hanging in the system, it clears that up by itself at the next start.</p>
+
+  <h2>Key points</h2>
+  <ul class="zusammenfassung">
+    <li><code>scripts/install.sh</code> installs the app and adds it to the start menu.</li>
+    <li>The app speaks German on a German system, otherwise English.</li>
+    <li>Pair once: MENU, Bluetooth pairing, PAIR APP on the mixer, then <span class="knopf">Connect</span> in the app.</li>
+    <li>After that, the app connects at every start on its own and keeps trying until the mixer is there.</li>
+    <li>If the mixer no longer knows the computer, the app shows the card “Pairing needed”.</li>
+    <li>The phone app must be closed, because only one device can control the mixer.</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

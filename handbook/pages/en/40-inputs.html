@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter 4 – Input channels</title>
+<link rel="stylesheet" href="../../css/handbook.css">
+</head>
+<body>
+<main>
+<section class="kapitel" data-nr="4" data-titel="Input channels" data-kurztitel="Inputs">
+  <p>An input channel turns the raw signal of a microphone or instrument into a usable building block of the mix. This chapter goes through the channel strip from top to bottom, in the same order in which the sound runs through the mixer.</p>
+
+  <h2>The channel strip at a glance</h2>
+  <p>Every input has three blocks: <span class="knopf">Input</span>, <span class="knopf">EQ</span>, <span class="knopf">Sends</span>. Below them is pan, and at the very bottom the fader with the switches <span class="knopf">MUTE</span> and <span class="knopf">SOLO</span>. The header shows the channel number, the name and the type of connector: XLR, Combo, Stereo or Digital.</p>
+  <p>Not every channel can do everything. What a channel does not have is greyed out in the app:</p>
+  <table class="zusammen">
+    <thead><tr><th>Function</th><th>1, 2</th><th>3, 4</th><th>5/6, 7/8</th><th>USB/BT</th></tr></thead>
+    <tbody>
+      <tr><td>Gain</td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr>
+      <tr><td>Phantom power 48 V</td><td>yes</td><td>no</td><td>no</td><td>no</td></tr>
+      <tr><td>Invert phase</td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr>
+      <tr><td>Low cut</td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr>
+      <tr><td>Compressor</td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr>
+      <tr><td>Equalizer, gain per band</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+      <tr><td>Equalizer, frequency and Q factor</td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr>
+      <tr><td>Pan or balance, fader, sends</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+    </tbody>
+  </table>
+  <p>The USB/BT channel arrives already amplified and digital. That is why it needs neither preamp nor compressor.</p>
+
+  <h2>The “Input” block</h2>
+  <figure class="abbildung">
+    <img class="screenshot schmal" src="../img/screens/block-input.png" alt="Input block with gain, low cut, comp and three switches">
+    <figcaption>Preamp, low cut and compressor of a microphone channel</figcaption>
+  </figure>
+  <h3 class="system">Gain</h3>
+  <p><strong>Gain</strong> is the amplification of the preamp, adjustable from −20 to +60 dB in half steps. A microphone delivers only a few thousandths of a volt and needs a lot of gain. A keyboard or a player needs little or none.</p>
+  <p>Gain is the most important setting of the channel and comes before everything else. If it is too low, you get noise, because everything has to be pulled up later. If it is too high, the input overloads and distorts. That cannot be repaired afterwards. Set the gain so that the level meter reaches the yellow range at the loudest moments, but not the red.</p>
+  <aside class="kasten tipp">
+    <div class="kasten-titel">Tip</div>
+    <p>On the mixer, EZ GAIN does this work for you (chapter 1). If the OFFSET/CLIP light above a fader on the device is lit, either the input is overloading, or the fader on the device is in a different position than the value in the app. The second case is normal as soon as you change a level remotely: the fader on the device cannot move by itself.</p>
+  </aside>
+
+  <h3 class="system">48V</h3>
+  <p>The switch <span class="knopf">48V</span> puts phantom power on the XLR socket. Condenser microphones and active DI boxes need it as their power supply. Dynamic microphones do not need it, but usually tolerate it. Only channels 1 and 2 have it. The red lights “1” and “2” at the top of the mixer’s level display are then lit.</p>
+  <aside class="kasten achtung">
+    <div class="kasten-titel">Caution</div>
+    <p>Only switch 48 V while the channel is closed or the speakers are turned down, because switching can cause a pop. Ribbon microphones and some devices with an unbalanced output can be damaged by phantom power.</p>
+  </aside>
+
+  <h3 class="system">Ø (phase)</h3>
+  <p>The switch <span class="knopf">Ø</span> reverses the polarity of the signal: every swing upwards becomes a swing downwards. On its own you cannot hear this. But when two microphones pick up the same source, for example a drum from above and below, their signals can cancel each other out. If the mix then sounds thin and has no bass, it helps to invert the phase on one of the two channels.</p>
+
+  <h3 class="system">Low Cut and HPF</h3>
+  <p>The <strong>low cut</strong>, also called high-pass filter, lets everything above a cutoff frequency pass and attenuates what lies below. The knob sets this limit from 20 to 600 hertz, the switch <span class="knopf">HPF</span> turns the filter on and off. When it is off, the knob shows “off”.</p>
+  <p>The filter removes footfall, handling noise, wind and hum, that is, everything below the signal you actually want. For speech and vocals, 80 to 120 hertz is a good start. For bass and bass drum it is better left off.</p>
+
+  <h3 class="system">Comp</h3>
+  <p>The <strong>compressor</strong> reduces the distance between quiet and loud passages. It turns the signal down automatically as soon as it exceeds a threshold. The FLOW 8 combines all settings of a compressor in a single control: 0 percent means off, 100 percent means a strong effect.</p>
+  <p>A little compression makes a voice more even and easier to understand. Too much makes it sound squashed and raises noise and room sound during pauses. When the compressor is working, a yellow bar appears at the top of the level meter.</p>
+
+  <h2>The equalizer</h2>
+  <p>The <strong>equalizer</strong> raises or lowers certain ranges of pitch. Every input has four bands, each with ±15 dB:</p>
+  <table class="zusammen">
+    <thead><tr><th>Band</th><th>Default</th><th>Typical use</th></tr></thead>
+    <tbody>
+      <tr><td><span class="knopf">LOW</span></td><td>Lows, starting at the very bottom</td><td>Body and warmth, or removing boom</td></tr>
+      <tr><td><span class="knopf">LO-MID</span></td><td>around 300 hertz</td><td>Thinning out a muddy, boxy sound</td></tr>
+      <tr><td><span class="knopf">HI-MID</span></td><td>around 1.5 kilohertz</td><td>Presence and intelligibility, or softening a nasal sound</td></tr>
+      <tr><td><span class="knopf">HIGH</span></td><td>Highs, starting at the very top</td><td>Sparkle and air, or reducing hiss</td></tr>
+    </tbody>
+  </table>
+  <figure class="abbildung">
+    <img class="screenshot schmal" src="../img/screens/block-eq.png" alt="EQ block with curve and four bands">
+    <figcaption>The equalizer in the channel strip: the curve on top, below it gain, frequency and Q factor per band</figcaption>
+  </figure>
+  <p>In the channel strip, the large knob of each band sets its gain. If there is enough space, two small knobs stand below: <span class="knopf">Hz</span> moves the frequency of the band, <span class="knopf">Q</span> changes the <strong>Q factor</strong>. A high Q factor makes the band narrow and hits one disturbing frequency precisely. A low one makes it wide and sounds gentle and musical. So the bands are not tied to their default frequency.</p>
+  <p>The small curve shows how all four bands work together. If the low cut is on, the curve drops on the left. It is a sketch for orientation, not a measurement.</p>
+
+  <h3 class="system">The large equalizer</h3>
+  <p>In the unfolded view the equalizer is large, and you can grab it:</p>
+  <figure class="abbildung">
+    <img class="screenshot" src="../img/screens/eq-editor.png" alt="Large EQ graph with four numbered points">
+    <figcaption>Each point is a band: dragging changes frequency and gain</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Drag</strong> a point: left and right for the frequency, up and down for the gain.</li>
+    <li><strong>Mouse wheel</strong> over a point: the Q factor.</li>
+    <li><strong>Double-click</strong> a point: gain back to 0 dB.</li>
+    <li><span class="knopf">Reset EQ to 0 dB</span> makes all four bands flat. Frequencies and Q factors are kept.</li>
+  </ul>
+  <aside class="kasten tipp">
+    <div class="kasten-titel">Tip</div>
+    <p>Lowering usually sounds more natural than raising. To find a disturbing frequency, raise a narrow band strongly, move it slowly through the range until it sounds worst, and then lower it there.</p>
+  </aside>
+
+  <h2>The sends</h2>
+  <figure class="abbildung">
+    <img class="screenshot schmal" src="../img/screens/block-sends.png" alt="Sends block with four coloured sliders">
+    <figcaption>Four sends per channel, in the colour of their destination</figcaption>
+  </figure>
+  <p>The four sliders decide how much of the channel goes into the other four buses:</p>
+  <ul>
+    <li><span class="knopf">MON 1</span> and <span class="knopf">MON 2</span>: the share in the respective monitor mix. With these you build a separate mix for each monitor output, independent of the main mix (chapter 5).</li>
+    <li><span class="knopf">FX 1</span> and <span class="knopf">FX 2</span>: the share that goes into the respective effect. The further you open it, the more reverb or echo the channel gets (chapter 6).</li>
+  </ul>
+  <p>The value in dB stands to the right of each slider. At the far left the send is closed (“−∞”). The same levels appear once more in the unfolded view of an output or effect, sorted by destination there: all inputs that go into this bus.</p>
+
+  <h2>Pan, fader, mute and solo</h2>
+  <figure class="abbildung">
+    <img class="screenshot hoch" src="../img/screens/block-fader.png" alt="Lower block with fader, level meter, mute and solo">
+    <figcaption>The fader with its level meter, MUTE and SOLO below. The pan knob sits right above</figcaption>
+  </figure>
+  <h3 class="system">Pan and balance</h3>
+  <p>For a mono channel, <strong>pan</strong> sets where it stands in the stereo image of the main mix: “C” is the centre, “L50” half left, “R100” fully right. On the stereo channels 5/6, 7/8 and USB/BT the knob is called <span class="knopf">Balance</span> and shifts the weight between the left and right side.</p>
+
+  <h3 class="system">The fader</h3>
+  <p>The large fader is the level of the channel in the main mix, from “−∞” (closed) to +10 dB. At 0 dB the signal passes unchanged; this mark is highlighted on the scale. The value stands below the fader as a number.</p>
+  <p>If you move a fader on the mixer, the fader in the app follows. It does not work the other way round: the faders of the device have no motor. After a change made in the app, the position on the device therefore no longer matches the real level, and the OFFSET/CLIP light above the fader is lit until you push the fader on the device to the value in the app.</p>
+
+  <h3 class="system">MUTE</h3>
+  <p><span class="knopf">MUTE</span> silences the channel without moving the fader. The name in the header of the strip is then struck through, and the coloured stripe in the fader turns grey.</p>
+
+  <h3 class="system">SOLO</h3>
+  <p><span class="knopf">SOLO</span> selects the channel for listening to it and setting its level. The level display on the mixer then shows this one channel in more detail, which helps when setting the gain. Turn solo off again afterwards.</p>
+
+  <h2>Naming the channel</h2>
+  <p>In the unfolded view the channel name stands at the top as a text field. Click into it, type a name of up to 20 characters and confirm with <kbd>Enter</kbd>. The name is stored in the mixer and then also appears in the manufacturer’s phone app.</p>
+  <aside class="kasten">
+    <div class="kasten-titel">Note</div>
+    <p>The small display on the mixer does not show these names. It keeps showing the fixed labels of the inputs. The names are labels for apps.</p>
+  </aside>
+
+  <h2>Key points</h2>
+  <ul class="zusammenfassung">
+    <li>Set the gain correctly first, then everything else.</li>
+    <li>48 V only on channels 1 and 2, and only for microphones that need it.</li>
+    <li>The low cut cleans up the bottom, the compressor evens out the volume, the equalizer shapes the sound.</li>
+    <li>The fader leads to the main mix, the four sends lead to monitors and effects.</li>
+    <li>The mixer stores channel names but does not show them on its display.</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

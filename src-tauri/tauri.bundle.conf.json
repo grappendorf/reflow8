@@ -1,0 +1,9 @@
+{
+  "bundle": {
+    "resources": {
+      "../handbook/build/Reflow-8-Handbook.pdf": "handbook/Reflow-8-Handbook.pdf",
+      "../LICENSE": "LICENSE",
+      "../README.md": "README.md"
+    }
+  }
+}

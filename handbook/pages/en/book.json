@@ -1,0 +1,12 @@
+{
+  "dateiname": "Reflow-8-Handbook",
+  "titel": "Reflow 8 – Handbook",
+  "stand": "16 December 2026",
+  "version": "0.1.0",
+  "untertitel": "Handbook",
+  "umschlag_text": "The remote control for the Behringer FLOW 8 on the Linux desktop: all channels on one screen, over Bluetooth, no phone needed. Explains what every control does inside the mixer.",
+  "impressum_titel": "Reflow 8 – Handbook",
+  "rueckseite_titel": "The whole mixer<br>on one screen.",
+  "rueckseite_text": "<p>Reflow 8 controls the Behringer FLOW 8 from the Linux desktop. It shows all inputs, both effects, both monitor mixes and the main mix side by side. One click unfolds a channel strip into a large view with all its settings.</p>\n    <p>This handbook explains the app and, at the same time, what the settings do inside the mixer.</p>",
+  "rueckseite_karten": "<div class=\"karte\"><b>Mixing</b><span>Levels, sound, sends and effects</span></div>\n      <div class=\"karte\"><b>Bluetooth</b><span>Connects by itself once paired</span></div>\n      <div class=\"karte\"><b>Tray</b><span>A mini fader for the main mix, always at hand</span></div>\n      <div class=\"karte\"><b>Snapshots</b><span>Save and load complete mixes</span></div>"
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter 3 – The user interface</title>
+<link rel="stylesheet" href="../../css/handbook.css">
+</head>
+<body>
+<main>
+<section class="kapitel" data-nr="3" data-titel="The user interface" data-kurztitel="Interface">
+  <p>The window shows the whole mixer at once. This chapter explains the layout and how to use faders, knobs and switches with the mouse.</p>
+
+  <h2>The layout</h2>
+  <figure class="abbildung">
+    <img class="screenshot" src="../img/screens/main-window.png" alt="Main window with all channel strips">
+    <figcaption>The main window: inputs on the left, effects and outputs in the middle, snapshots and settings on the right</figcaption>
+  </figure>
+  <p>From left to right you see:</p>
+  <ul>
+    <li><strong>Seven input channels</strong> with the numbers 1, 2, 3, 4, 5/6, 7/8 and USB/BT (chapter 4).</li>
+    <li><strong>FX 1 and FX 2</strong>, the two effects (chapter 6).</li>
+    <li><strong>MON 1, MON 2 and MAIN</strong>, the three outputs (chapter 5).</li>
+    <li>Two panels on the far right: <span class="knopf">Snapshots</span> (chapter 7) and <span class="knopf">Routing &amp; settings</span> (chapter 8).</li>
+  </ul>
+  <p>Each area has a colour that runs through the whole app: amber for the main mix, turquoise for monitor 1, green for monitor 2, violet for effect 1 and pink for effect 2. A violet send slider therefore always leads to effect 1.</p>
+  <p>The large faders have the same length in all channel strips and stand at the same height. This lets you compare levels across the whole width at a glance. Strips with fewer settings use the space above: the equalizer curve of the inputs grows taller, and the equalizer sliders of the outputs grow longer.</p>
+  <p>When the window is narrower, the app leaves out details: first the fine settings of the equalizer, then labels and scales. On a small width the two panels on the right move behind a switch <span class="knopf">Snapshots &amp; Routing</span> in the top bar. Nothing is lost, because the unfolded view of a channel always shows everything.</p>
+
+  <h2>The top bar</h2>
+  <figure class="abbildung">
+    <img class="screenshot" src="../img/screens/top-bar.png" alt="Top bar of the app">
+    <figcaption>The top bar: connection on the left, level and headphones on the right</figcaption>
+  </figure>
+  <table class="zusammen">
+    <thead><tr><th>Element</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Status field</td><td>Shows the state of the connection in words. A green dot means connected, a spinning ring means that something is going on.</td></tr>
+      <tr><td><span class="knopf">Connect</span> / <span class="knopf">Disconnect</span></td><td>Opens or closes the connection. While connecting, the button is called <span class="knopf">Cancel</span>.</td></tr>
+      <tr><td><span class="knopf">Demo</span></td><td>Shows the interface with sample values, without a mixer. Good for trying things out. In demo mode nothing is sent to the mixer.</td></tr>
+      <tr><td>Level bar</td><td>The level of the chosen output, with its name in front.</td></tr>
+      <tr><td><span class="knopf">Phones</span></td><td>The volume of the headphone output (chapter 5).</td></tr>
+      <tr><td>Tempo</td><td>The tempo for the delay effects in beats per minute (chapter 6).</td></tr>
+      <tr><td>Menu (three lines)</td><td>On the far right. Opens a small menu with <span class="knopf">Open handbook</span> and <span class="knopf">About Reflow 8 …</span>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The menu and “About”</h2>
+  <figure class="abbildung">
+    <img class="screenshot schmal" src="../img/screens/menu.png" alt="Open menu at the top right">
+    <figcaption>The menu at the top right</figcaption>
+  </figure>
+  <p><span class="knopf">Open handbook</span> shows this handbook in the PDF viewer of your system. It is part of the app, so no internet connection is needed.</p>
+  <p><span class="knopf">About Reflow 8 …</span> opens a window with details about the program: the version, what the app is for, whether a mixer is connected, and the licence. It also has the button <span class="knopf">Open handbook (PDF, English)</span>. <span class="knopf">Close</span>, a click beside the window or <kbd>Esc</kbd> closes it.</p>
+  <figure class="abbildung">
+    <img class="screenshot schmal" src="../img/screens/about.png" alt="Window About Reflow 8">
+    <figcaption>The window “About Reflow 8”</figcaption>
+  </figure>
+
+  <h2>Using the controls</h2>
+  <p>All controls of the app follow the same rules:</p>
+  <table class="zusammen">
+    <thead><tr><th>Action</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td>Drag</td><td>Change the value. Faders and knobs follow the mouse up and down, horizontal sliders left and right.</td></tr>
+      <tr><td>Hold <kbd>Shift</kbd> and drag</td><td>Finer adjustment. With faders and knobs, the value then moves at only a fifth of the speed.</td></tr>
+      <tr><td>Double-click</td><td>Back to the default. That is 0 dB for levels, the centre for pan and 0 dB for equalizer bands.</td></tr>
+      <tr><td>Mouse wheel</td><td>Adjust in small steps without clicking.</td></tr>
+    </tbody>
+  </table>
+  <p>A knob shows its value as a coloured arc and as a number below. Knobs with a centre, such as pan or the equalizer bands, fill the arc from the centre to the left or right.</p>
+  <aside class="kasten">
+    <div class="kasten-titel">Note</div>
+    <p>Levels are given in <strong>decibels</strong> (dB). 0 dB means: pass through unchanged. Positive values amplify, negative values attenuate, “−∞” means fully closed. The scale is stretched at the top: half of the fader’s length lies between −10 and +10 dB, so that the important range can be set finely.</p>
+  </aside>
+
+  <h2>Switches and confirmation</h2>
+  <p>Switches such as <span class="knopf">MUTE</span> or <span class="knopf">48V</span> light up in colour when they are on. After a click the switch pulses softly for a moment. That means: the command is on its way, but the mixer has not confirmed it yet. Once the confirmation arrives, the light is steady. In this way the app always shows what is really set in the mixer.</p>
+  <p>If the mixer does not confirm a change, the control jumps back to the old value, and the top bar says “The mixer did not confirm some changes”.</p>
+
+  <h2>The level meters</h2>
+  <p>Next to each large fader there is a level meter. It shows how loud the signal is at this point: green in the normal range, yellow around 0 dB, orange and red above. A bright line holds the latest peak for a moment. To the right of the meter there is a scale in dB, from “−∞” at the bottom to +10 at the top. It applies to both: the position of the fader on the left and the level in the meter. The colours are fixed to this scale: green up to about −5 dB, yellow around 0 dB, orange and red above.</p>
+  <p>The mixer provides levels for all seven inputs and for <em>one</em> output at a time. You choose which output with the small button <span class="knopf">▮▮</span> in the header of an output strip. The chosen output also appears in the level bar of the top bar. Meanwhile the other outputs show no level.</p>
+  <p>A yellow bar can appear at the top of an input’s meter. It shows that the compressor of this channel is working.</p>
+
+  <h2>Unfolding a channel</h2>
+  <p>A click on the header of a channel strip – the line with number and name – unfolds the channel right where it is. It grows to the left and right into a large view with all settings. If the channel is at the edge of the window, it grows only towards the free side.</p>
+  <figure class="abbildung">
+    <img class="screenshot hoch" src="../img/screens/detail-input.png" alt="Unfolded input channel">
+    <figcaption>An unfolded input: all settings on the left, pan and fader on the right</figcaption>
+  </figure>
+  <p>To close it, click the title of the view again, the <span class="knopf">✕</span>, beside the view, or press <kbd>Esc</kbd>. The name field and the buttons in the title do not close it. The following chapters describe what the unfolded view shows for inputs, outputs and effects.</p>
+
+  <h2>When the app is waiting</h2>
+  <p>Whenever something takes time, the app shows it: a glowing bar runs along the top edge of the window, a ring spins in the status field, and a shimmer of light passes over the channel strips until the data of the mixer has arrived. While there is no connection, the channel strips are dimmed and the controls are locked.</p>
+
+  <h2>Key points</h2>
+  <ul class="zusammenfassung">
+    <li>Inputs on the left, effects and outputs in the middle, snapshots and settings on the right.</li>
+    <li>Dragging changes a value, <kbd>Shift</kbd> makes it finer, a double-click resets it, the wheel moves in small steps.</li>
+    <li>A pulsing switch is waiting for the mixer to confirm.</li>
+    <li>There are levels for all inputs and for one output, chosen with <span class="knopf">▮▮</span>.</li>
+    <li>A click on the header of a channel strip unfolds it and folds it again.</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

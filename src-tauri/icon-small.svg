@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232936"/><stop offset="1" stop-color="#0d1015"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#e3e8f0"/><stop offset="1" stop-color="#aeb7c6"/></linearGradient>
+  </defs>
+  <!-- body -->
+  <rect x="40" y="40" width="944" height="944" rx="208" fill="url(#bg)" stroke="#3d4658" stroke-width="16"/>
+  <!-- fader slots: long and clearly visible -->
+  <g fill="#05070a" stroke="none">
+    <rect x="210" y="150" width="124" height="724" rx="40"/>
+    <rect x="450" y="150" width="124" height="724" rx="40"/>
+    <rect x="690" y="150" width="124" height="724" rx="40"/>
+  </g>
+  <!-- level below each cap -->
+  <rect x="210" y="600" width="124" height="274" rx="40" fill="#2fdcf5"/>
+  <rect x="450" y="340" width="124" height="534" rx="40" fill="#ffa81f"/>
+  <rect x="690" y="690" width="124" height="184" rx="40" fill="#b197ff"/>
+  <!-- fader caps: wide bright bars with a grip line -->
+  <g stroke="#1a1f29" stroke-width="12">
+    <rect x="152" y="540" width="240" height="124" rx="30" fill="url(#cap)"/>
+    <rect x="392" y="280" width="240" height="124" rx="30" fill="url(#cap)"/>
+    <rect x="632" y="630" width="240" height="124" rx="30" fill="url(#cap)"/>
+  </g>
+  <g stroke-linecap="round" stroke-width="22">
+    <line x1="196" y1="602" x2="348" y2="602" stroke="#0e9fbe"/>
+    <line x1="436" y1="342" x2="588" y2="342" stroke="#e07f0a"/>
+    <line x1="676" y1="692" x2="828" y2="692" stroke="#7a5be0"/>
+  </g>
+</svg>

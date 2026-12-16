@@ -1,0 +1,505 @@
+/*
+ * steva Steve – Handbuch (dunkles Theme)
+ *
+ * Seitenformat und Bausteine wie im conpinion KI-Handbuch (Kapitel-Deckblätter,
+ * Kästen, Tasten im Text, Anhänge). Aussehen: dunkles Marineblau, Verläufe von
+ * Marine nach Teal, Akzente in Teal und Cyan, ein warmer Gegenton (Korall) für
+ * Warnungen und Aufzählungspunkte.
+ *
+ * Alle Farben stehen als Variablen in :root. Ein helles Theme entsteht, indem
+ * man dort die Werte tauscht (siehe Block „Helle Variante“ weiter unten, er ist
+ * auskommentiert).
+ */
+@import url("fonts.css");
+
+:root {
+  /* Akzente: bernstein = Hauptakzent (wie MAIN in der App), rost = Gegenton */
+  --petrol: #F5A524;          /* Bernstein */
+  --petrol-dunkel: #E08E12;
+  --petrol-hell: #2A2110;     /* Flächenton für Hinweis-Kasten und Zusammenfassung */
+  --cyan: #22D3EE;
+  --rost: #F47272;            /* Korallrot: Warnungen, Aufzählungspunkte, Abschnittsstriche */
+  --rost-dunkel: #FFA0A0;
+  --rost-hell: #2B1A1C;
+  --auf-akzent: #1A1205;      /* Schrift auf Akzentflächen */
+
+  /* Flächen, Linien, Schrift (Farben der App) */
+  --seite: #0B0D11;           /* Papier */
+  --flaeche: #161A22;         /* Karten, Chat, Code */
+  --flaeche-hoch: #1F2530;    /* Tipp-Kasten, Tasten, Inline-Code */
+  --linie: #2A3140;
+  --linie-stark: #414B5E;
+  --text: #D9DEE7;
+  --text-stark: #FFFFFF;
+  --text-gedaempft: #9AA4B5;
+  --text-leise: #7E889A;
+  --schatten: rgba(0, 0, 0, .55);
+
+  /* Verlauf der Umschläge: Anthrazit nach Bernstein */
+  --verlauf: linear-gradient(135deg, #0B0D11 0%, #1A1D25 42%, #5A3A0C 80%, #B8741A 100%);
+  --verlauf-kapitel: linear-gradient(135deg, #0B0D11 0%, #1A1D25 52%, #6A450F 100%);
+  --fuss: #07090C;
+
+  --schrift-titel: "Noto Sans", system-ui, sans-serif;
+  --schrift-text: "Noto Sans", system-ui, sans-serif;
+  --schrift-code: "IBM Plex Mono", monospace;
+}
+
+/* Helle Variante (nicht aktiv): diesen Block in :root übernehmen und die Werte oben ersetzen.
+:root {
+  --petrol: #0F766E; --petrol-dunkel: #115E59; --petrol-hell: #E3F4F2; --cyan: #0891B2;
+  --rost: #C2410C; --rost-dunkel: #9A3412; --rost-hell: #FDEBE3; --auf-akzent: #FFFFFF;
+  --seite: #FFFFFF; --flaeche: #F8FAFC; --flaeche-hoch: #F1F5F9; --linie: #E2E8F0;
+  --linie-stark: #94A3B8; --text: #0F172A; --text-stark: #020817;
+  --text-gedaempft: #475569; --text-leise: #64748B; --schatten: rgba(15,23,42,.25);
+}
+*/
+
+/* ---------------------------------------------------------------- Seiten */
+
+@page {
+  size: 540pt 666pt; /* 7,5 × 9,25 Zoll (190,5 × 235 mm); in Punkt, damit Layout und PDF-Seite gleich breit sind */
+  margin: 20mm 19mm 22mm 19mm;
+  background: var(--seite);
+}
+@page :left {
+  background: var(--seite);
+  margin-left: 22mm;
+  margin-right: 17mm;
+  @bottom-left {
+    content: counter(page);
+    font: 700 7.5pt/1 var(--schrift-titel);
+    color: var(--text-stark);
+    background: var(--flaeche-hoch);
+    border: .25mm solid var(--linie-stark);
+    border-radius: 1.2mm;
+    width: 7mm; height: 5.5mm;
+    text-align: center; vertical-align: middle;
+    margin-top: 6mm;
+  }
+}
+@page :right {
+  background: var(--seite);
+  margin-left: 17mm;
+  margin-right: 22mm;
+  @bottom-right {
+    content: counter(page);
+    font: 700 7.5pt/1 var(--schrift-titel);
+    color: var(--text-stark);
+    background: var(--flaeche-hoch);
+    border: .25mm solid var(--linie-stark);
+    border-radius: 1.2mm;
+    width: 7mm; height: 5.5mm;
+    text-align: center; vertical-align: middle;
+    margin-top: 6mm;
+  }
+}
+/* Ganzseitige Seiten ohne Rand, Kopf und Seitenzahl */
+@page vollbild { margin: 0; background: var(--seite); @bottom-left { content: none; } @bottom-right { content: none; } }
+/* Vorspann: Rand, aber ohne Seitenzahl */
+@page vorspann { background: var(--seite); @bottom-left { content: none; } @bottom-right { content: none; } }
+@page kapitelstart { margin: 0; background: var(--seite); @bottom-left { content: none; } @bottom-right { content: none; } }
+/* Kolumnentitel je Abschnitt erzeugt build.py als „@page abschnitt-N“ */
+
+/* Das Papier ist dunkel: die Wurzel malt den ganzen Bogen, auch die Seitenränder. */
+html { background: var(--seite); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  background: var(--seite);
+  color: var(--text);
+  font: 400 10pt/1.55 var(--schrift-text);
+  hyphens: auto;
+  orphans: 3; widows: 3;
+}
+
+/* Bildschirmvorschau im Browser (nicht beim Drucken) */
+@media screen {
+  body { background: #04070D; padding: 24px 0; }
+  main { width: 190.5mm; margin: 0 auto; }
+  main > section { background: var(--seite); box-shadow: 0 2px 12px var(--schatten); margin-bottom: 24px; min-height: 235mm; box-sizing: border-box; }
+  main > section:not(.umschlag):not(.kapitel-start):not(.rueckseite) { padding: 20mm 19mm 22mm; }
+}
+
+/* Dreifarbiger Streifen: Teal, Cyan, Korall */
+.streifen { display: flex; height: 2.2mm; }
+.streifen span { flex: 1; }
+.streifen span:nth-child(1) { background: var(--petrol); }
+.streifen span:nth-child(2) { background: var(--cyan); }
+.streifen span:nth-child(3) { background: var(--rost); }
+
+/* ------------------------------------------------------------ Umschlag */
+
+.umschlag, .rueckseite {
+  page: vollbild;
+  position: relative;
+  width: 100%; height: 666pt;
+  overflow: hidden;
+  break-after: page;
+}
+.umschlag { background: var(--verlauf); color: var(--text-stark); }
+.umschlag .muster { position: absolute; right: -25mm; top: -8mm; width: 190mm; opacity: .7; }
+.umschlag .kopf {
+  position: absolute; left: 18mm; top: 15mm; right: 18mm;
+  display: flex; justify-content: space-between; align-items: center;
+  font: 600 7pt/1 var(--schrift-titel); letter-spacing: .16em; text-transform: uppercase; color: #A9C4D8;
+}
+.umschlag .icon {
+  position: absolute; left: 18mm; top: 42mm; width: 62mm; height: 62mm;
+  border-radius: 14mm; display: block;
+  box-shadow: 0 0 0 .5mm rgba(255, 255, 255, .22), 0 3mm 12mm rgba(0, 0, 0, .55), 0 0 22mm rgba(45, 212, 191, .35);
+}
+.umschlag .marke {
+  position: absolute; left: 18mm; top: 138mm;
+  font: 600 7.5pt/1 var(--schrift-titel); letter-spacing: .2em; text-transform: uppercase; color: #7FF3E3;
+}
+.umschlag h1 {
+  position: absolute; left: 18mm; right: 18mm; top: 146mm; margin: 0 0 0 -.07em;
+  font: 700 44pt/1.05 var(--schrift-titel); letter-spacing: -.01em; color: var(--text-stark);
+}
+.umschlag .untertitel {
+  position: absolute; left: 18mm; right: 40mm; top: 168mm; margin: 0;
+  font: 400 15pt/1.3 var(--schrift-text); color: #E3EEF7; text-align: left;
+}
+.umschlag .text {
+  position: absolute; left: 18mm; right: 50mm; top: 190mm; margin: 0;
+  font: 400 9.5pt/1.5 var(--schrift-text); color: #B6CADA; text-align: left;
+}
+.umschlag .fuss { position: absolute; left: 0; right: 0; bottom: 0; }
+.umschlag .fuss .zeile {
+  background: rgba(6, 12, 26, .55);
+  display: flex; align-items: center; justify-content: space-between;
+  height: 15mm; padding: 0 18mm;
+  font: 600 7pt/1.3 var(--schrift-titel); letter-spacing: .14em; text-transform: uppercase; color: #CFE0EC;
+}
+
+/* ---------------------------------------------------------- Rückseite */
+
+.rueckseite { background: var(--fuss); color: var(--text); }
+.rueckseite .muster { position: absolute; right: -10mm; top: -6mm; width: 140mm; opacity: .5; }
+.rueckseite .inhalt { position: absolute; left: 20mm; right: 20mm; top: 30mm; }
+.rueckseite h2 { font: 700 17pt/1.15 var(--schrift-titel); color: var(--text-stark); margin: 0 0 6mm; }
+.rueckseite p { font-size: 9.2pt; margin: 0 0 3mm; text-align: left; }
+.rueckseite .karten { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 8mm 0 0; }
+.rueckseite .karte {
+  border: .3mm solid var(--linie); border-radius: 1.6mm; padding: 3mm 3.5mm;
+  background: rgba(31, 37, 48, .7);
+}
+.rueckseite .karte b { display: block; font: 700 8.5pt/1.3 var(--schrift-titel); color: var(--text-stark); margin-bottom: 1mm; }
+.rueckseite .karte span { font-size: 7.8pt; line-height: 1.45; color: var(--text-gedaempft); display: block; }
+.rueckseite .absender {
+  position: absolute; left: 20mm; right: 20mm; bottom: 17mm;
+  display: flex; justify-content: space-between; align-items: center; gap: 4mm;
+  font-size: 7.5pt; line-height: 1.5; color: var(--text-gedaempft);
+}
+.rueckseite .absender img { height: 9mm; width: 9mm; border-radius: 2mm; display: block; }
+.rueckseite .streifen { position: absolute; left: 0; right: 0; bottom: 0; }
+
+/* ----------------------------------------------------------- Vorspann */
+
+.vorspann { page: vorspann; break-after: page; }
+
+.impressum { display: flex; flex-direction: column; justify-content: flex-end; min-height: 185mm; font-size: 7.8pt; color: var(--text-gedaempft); }
+.impressum p { margin: 0 0 2mm; text-align: left; }
+.impressum strong { color: var(--text-stark); }
+
+/* --------------------------------------------------- Inhaltsverzeichnis */
+
+.inhalt-titel, .einleitung h1, .anhang > h1 {
+  font: 700 21pt/1.1 var(--schrift-titel); color: var(--text-stark);
+  margin: 0 0 8mm; letter-spacing: -.01em;
+}
+.inhalt-titel::after, .einleitung h1::after, .anhang > h1::after {
+  content: ""; display: block; width: 18mm; height: 1.2mm; margin-top: 4mm;
+  background: linear-gradient(90deg, var(--petrol) 0 33.3%, var(--cyan) 33.3% 66.6%, var(--rost) 66.6%);
+}
+nav.inhalt ol { list-style: none; margin: 0; padding: 0; }
+nav.inhalt li { break-inside: avoid; margin-bottom: 0; }
+nav.inhalt a { color: inherit; text-decoration: none; display: flex; align-items: baseline; gap: 2mm; }
+nav.inhalt a .seite { margin-left: auto; font-variant-numeric: tabular-nums; }
+nav.inhalt a .fueller { flex: 1; border-bottom: .3mm dotted var(--linie-stark); transform: translateY(-.8mm); }
+nav.inhalt .stufe-1 { margin-top: 3mm; }
+nav.inhalt .stufe-1 > a { font: 700 9.5pt/1.4 var(--schrift-titel); color: var(--text-stark); }
+nav.inhalt .stufe-1 > a .nr { color: var(--rost); min-width: 7mm; }
+nav.inhalt .stufe-2 > a { padding-left: 9mm; font-size: 8.6pt; line-height: 1.45; color: var(--text-gedaempft); }
+/* Ohne qpdf gibt es keine Seitenzahlen */
+.ohne-qpdf .seite, .ohne-qpdf .fueller { display: none; }
+
+/* -------------------------------------------------- Kapitel-Deckblatt */
+
+.kapitel-start {
+  page: kapitelstart;
+  position: relative;
+  width: 100%; height: 666pt;
+  overflow: hidden;
+  break-before: page; break-after: page;
+}
+.kapitel-start .band {
+  position: absolute; left: 0; right: 0; top: 0; height: 88mm;
+  background: var(--verlauf-kapitel); overflow: hidden;
+}
+.kapitel-start .band .muster { position: absolute; right: -12mm; top: -10mm; width: 150mm; opacity: .6; }
+.kapitel-start .marke {
+  position: absolute; left: 20mm; top: 22mm;
+  font: 600 7.5pt/1 var(--schrift-titel); letter-spacing: .22em; text-transform: uppercase; color: #7FF3E3;
+}
+.kapitel-start .nummer {
+  position: absolute; left: 18mm; top: 29mm;
+  font: 800 100pt/1 var(--schrift-titel); color: var(--text-stark); letter-spacing: -.02em;
+}
+.kapitel-start h1 {
+  position: absolute; left: 20mm; right: 20mm; top: 102mm; margin: 0;
+  font: 700 24pt/1.1 var(--schrift-titel); color: var(--text-stark); letter-spacing: -.01em;
+}
+.kapitel-start .themen {
+  position: absolute; left: 20mm; right: 60mm; top: 138mm;
+  list-style: none; margin: 0; padding: 0;
+  font: 400 9.3pt/1.5 var(--schrift-text); color: var(--text);
+}
+.kapitel-start .themen li { padding: 1.5mm 0 1.5mm 6mm; margin: 0; border-bottom: .3mm solid var(--linie); position: relative; display: flex; gap: 4mm; }
+.kapitel-start .themen .titel { flex: 1; }
+.kapitel-start .themen .seite { font: 600 8.5pt/1.5 var(--schrift-titel); color: var(--text-gedaempft); font-variant-numeric: tabular-nums; }
+.kapitel-start .themen li:first-child { border-top: .3mm solid var(--linie); }
+.kapitel-start .themen li::before {
+  content: ""; position: absolute; left: 0; top: 3.4mm; width: 2.2mm; height: .6mm; background: var(--rost);
+}
+.kapitel-start .streifen { position: absolute; left: 0; right: 0; bottom: 0; }
+
+/* ------------------------------------------------------ Fließtext */
+
+.kapitel > h2, .anhang h2, .einleitung h2 {
+  font: 700 13pt/1.25 var(--schrift-titel); color: var(--text-stark); letter-spacing: -.005em;
+  margin: 9mm 0 3mm; break-after: avoid;
+}
+/* Abschnitte im Kapitel: groß, mit Strich darüber und viel Platz davor,
+   damit man beim Blättern sieht, wo ein neuer Abschnitt beginnt. */
+.kapitel > h2 {
+  font-size: 16pt; line-height: 1.2;
+  margin: 13mm 0 4mm; padding-top: 4mm; break-inside: avoid;
+  background:
+    linear-gradient(var(--rost), var(--rost)) 0 0 / 12mm 1.2mm no-repeat,
+    linear-gradient(var(--linie), var(--linie)) 0 .45mm / 100% .3mm no-repeat;
+}
+.kapitel > h2:first-child, .anhang > h1 + h2 { margin-top: 0; }
+h3 {
+  font: 600 10pt/1.3 var(--schrift-titel); color: var(--petrol);
+  margin: 6mm 0 2mm; break-after: avoid;
+}
+h4 {
+  font: 600 10pt/1.3 var(--schrift-titel); color: var(--petrol);
+  margin: 6mm 0 2mm; break-after: avoid;
+}
+/* Teilabschnitt unter einem Abschnitt: wie der Abschnitt, aber kleiner und mit Teal-Strich. */
+h3.system {
+  font: 700 13pt/1.2 var(--schrift-titel); color: var(--text-stark); letter-spacing: -.005em;
+  margin: 10mm 0 3.5mm; padding-top: 3.5mm; break-inside: avoid;
+  background:
+    linear-gradient(var(--petrol), var(--petrol)) 0 0 / 10mm 1mm no-repeat,
+    linear-gradient(var(--linie), var(--linie)) 0 .35mm / 100% .3mm no-repeat;
+}
+p { margin: 0 0 2.6mm; text-align: justify; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1mm; }
+ul li::marker { color: var(--rost); }
+ol li::marker { color: var(--petrol); font-weight: 700; }
+strong { font-weight: 700; color: var(--text-stark); }
+em { font-style: italic; }
+a { color: var(--petrol); }
+
+.platzhalter { color: var(--text-leise); font-style: italic; }
+
+/* Taste im Text: <kbd>Enter</kbd> */
+kbd {
+  display: inline-block;
+  font: 600 6.8pt/1 var(--schrift-titel); letter-spacing: .03em;
+  color: var(--text-stark);
+  background: var(--flaeche-hoch);
+  border: .3mm solid var(--linie-stark);
+  border-radius: .9mm;
+  padding: .8mm 1.4mm .7mm;
+  box-shadow: 0 .5mm 0 var(--linie-stark);
+  vertical-align: .2mm;
+  white-space: nowrap;
+}
+/* Satzzeichen hinter der Taste bleiben bei ihr, auch am Zeilenende */
+.kleb { white-space: nowrap; }
+
+/* Menüpunkt oder Schaltfläche in der Anwendung: <span class="knopf">Senden</span> */
+.knopf {
+  display: inline-block;
+  font: 600 7pt/1 var(--schrift-titel); color: var(--auf-akzent); background: var(--petrol);
+  border-radius: .9mm; padding: .9mm 1.6mm; vertical-align: .2mm; white-space: nowrap;
+}
+
+/* Begriff oder Ausdruck im Text */
+code { font: 400 .9em/1 var(--schrift-code); color: #A5F3FC; background: var(--flaeche-hoch); padding: .3mm .8mm; border-radius: .6mm; }
+
+/* Text zum Abtippen, Befehle, Dateiinhalt: <pre class="prompt">…</pre>, Lücken als <var>…</var> */
+pre.prompt {
+  position: relative;
+  font: 400 8pt/1.55 var(--schrift-code);
+  color: var(--text-stark);
+  background: var(--flaeche);
+  border: .3mm solid var(--linie);
+  border-left: 1.2mm solid var(--petrol);
+  border-radius: 1.5mm;
+  padding: 5.5mm 4mm 3mm;
+  margin: 3mm 0 4mm;
+  white-space: pre-wrap;
+  break-inside: avoid;
+  max-width: 100%; box-sizing: border-box;
+}
+pre.prompt::before {
+  content: "Prompt"; position: absolute; left: 4mm; top: 1.6mm;
+  font: 600 5.8pt/1 var(--schrift-titel); letter-spacing: .16em; text-transform: uppercase; color: var(--petrol);
+}
+pre.prompt.befehl::before { content: "Command"; }
+pre.prompt.datei::before { content: "File"; }
+pre.prompt var { font-style: normal; color: var(--rost-dunkel); background: var(--rost-hell); border-radius: .6mm; padding: 0 .6mm; }
+pre.prompt.lang { break-inside: auto; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Chatverlauf: <figure class="chat"><div class="nachricht du">…</div><div class="nachricht ki">…</div></figure> */
+figure.chat {
+  margin: 4mm 0 5mm;
+  background: var(--flaeche);
+  border: .3mm solid var(--linie);
+  border-radius: 2mm;
+  padding: 3mm;
+  break-inside: avoid;
+}
+figure.chat .nachricht {
+  font-size: 8.4pt; line-height: 1.5;
+  border-radius: 2mm; padding: 2mm 3mm; margin: 0 0 2mm; max-width: 84%;
+  box-sizing: border-box;
+}
+figure.chat .nachricht p { margin: 0 0 1.4mm; text-align: left; }
+figure.chat .nachricht p:last-child { margin: 0; }
+figure.chat .nachricht::before {
+  display: block; margin-bottom: .8mm;
+  font: 600 5.8pt/1 var(--schrift-titel); letter-spacing: .14em; text-transform: uppercase;
+}
+figure.chat .du { margin-left: auto; background: #0F5F66; color: var(--text-stark); border-bottom-right-radius: .5mm; }
+figure.chat .du::before { content: "You"; color: #B8F3EC; }
+figure.chat .ki { background: var(--flaeche-hoch); border: .3mm solid var(--linie-stark); border-bottom-left-radius: .5mm; }
+figure.chat .ki::before { content: "App"; color: var(--petrol); }
+figure.chat figcaption, figure.abbildung figcaption, .tabelle-titel {
+  font: 600 7pt/1.3 var(--schrift-titel); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text-gedaempft); margin-top: 2.2mm;
+}
+
+/* Abbildung / Screenshot / Bildplatzhalter */
+figure.abbildung { margin: 4mm 0 5mm; break-inside: avoid; }
+img.zeichnung { display: block; width: 100%; height: auto; }
+img.screenshot {
+  display: block; box-sizing: border-box; max-width: 100%; max-height: 112mm; width: auto; height: auto; margin: 0 auto;
+  border-radius: 2mm; border: .3mm solid var(--linie-stark);
+  box-shadow: 0 1.2mm 4mm var(--schatten);
+}
+figure.abbildung figcaption { text-align: center; }
+.bild-platzhalter {
+  aspect-ratio: 16 / 9;
+  background: var(--flaeche);
+  border: .4mm dashed var(--linie-stark);
+  border-radius: 1.5mm;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 600 7.5pt/1.4 var(--schrift-titel); color: var(--text-gedaempft); letter-spacing: .06em; text-transform: uppercase;
+  padding: 4mm; box-sizing: border-box; overflow-wrap: anywhere;
+}
+
+/* Kasten: Hinweis / Tipp / Achtung */
+aside.kasten {
+  background: var(--petrol-hell);
+  border-radius: 1.5mm;
+  border-left: .8mm solid var(--petrol);
+  padding: 3mm 4mm 1mm;
+  margin: 4mm 0;
+  font-size: 8.8pt;
+  break-inside: avoid;
+}
+aside.kasten p { text-align: left; }
+aside.kasten .kasten-titel {
+  display: inline-block;
+  font: 700 6.5pt/1 var(--schrift-titel); letter-spacing: .14em; text-transform: uppercase;
+  background: var(--petrol); color: var(--auf-akzent);
+  padding: 1.2mm 2mm; border-radius: .8mm; margin-bottom: 2mm;
+}
+aside.kasten.tipp { background: var(--flaeche-hoch); border-left-color: var(--linie-stark); }
+aside.kasten.tipp .kasten-titel { background: var(--linie-stark); color: var(--text-stark); }
+aside.kasten.achtung { background: var(--rost-hell); border-left-color: var(--rost); }
+aside.kasten.achtung .kasten-titel { background: var(--rost); color: var(--auf-akzent); }
+
+/* Karten: <div class="karten"><div class="karte"><b>…</b><p>…</p></div></div> */
+.karten { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3mm 0 5mm; }
+.karte {
+  border: .3mm solid var(--linie); border-radius: 1.8mm; padding: 3mm 3.5mm 1.5mm;
+  break-inside: avoid; background: var(--flaeche);
+}
+.karte b { display: block; font: 700 9pt/1.3 var(--schrift-titel); color: var(--text-stark); margin-bottom: 1.2mm; }
+.karte p { font-size: 8.2pt; line-height: 1.5; text-align: left; color: var(--text-gedaempft); }
+
+/* Tabellen */
+table {
+  width: 100%; border-collapse: collapse; margin: 3mm 0 5mm;
+  font-size: 8.4pt; line-height: 1.45;
+  break-inside: auto;
+}
+thead th {
+  font: 700 7pt/1.3 var(--schrift-titel); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--petrol); text-align: left;
+  border-bottom: .5mm solid var(--petrol);
+  padding: 1.4mm 2mm 1.4mm 0;
+}
+tbody td { padding: 1.3mm 2mm 1.3mm 0; border-bottom: .25mm solid var(--linie); vertical-align: top; }
+tbody tr { break-inside: avoid; }
+table.zusammen { break-inside: avoid; }
+
+/* Abhakliste: <ul class="checkliste"><li>…</li></ul> */
+ul.checkliste { list-style: none; padding-left: 0; }
+ul.checkliste li { position: relative; padding-left: 6.5mm; margin-bottom: 1.6mm; break-inside: avoid; }
+ul.checkliste li::before {
+  content: ""; position: absolute; left: 0; top: .9mm; width: 3.4mm; height: 3.4mm;
+  border: .35mm solid var(--text-gedaempft); border-radius: .7mm; box-sizing: border-box;
+}
+
+/* Nummerierte Schritte: <ol class="schritte"><li><div>…</div></li></ol> */
+ol.schritte { list-style: none; counter-reset: schritt; padding: 0; margin: 0 0 4mm; }
+/* Block statt Flex: Mit Flex wird jeder Knopf im Text ein eigenes Flex-Element, das nicht umbricht; ragt es über den
+   Rand, verkleinert Chrome beim Drucken das ganze Buch (auch den Umschlag). */
+ol.schritte > li { counter-increment: schritt; position: relative; padding-left: 7.1mm; margin: 0 0 2mm; break-inside: avoid; }
+ol.schritte > li::before {
+  content: counter(schritt); flex: none; width: 4.6mm; height: 4.6mm; border-radius: 50%;
+  background: var(--petrol); color: var(--auf-akzent); box-sizing: border-box;
+  font: 700 7pt/4.6mm var(--schrift-titel); text-align: center;
+  position: absolute; left: 0; top: .5mm;
+}
+
+/* ------------------------------------------------------------ Anhänge */
+
+.anhang { break-before: page; }
+.anhang > h1 .buchstabe { color: var(--rost); margin-right: 3mm; }
+
+/* Nachschlageteil (Glossar): Stichwort, Text */
+.referenz > h3 {
+  font: 700 9.3pt/1.25 var(--schrift-titel); color: var(--text-stark);
+  margin: 5mm 0 1.4mm;
+}
+.referenz > h3::before {
+  content: ""; display: inline-block; width: 2mm; height: 2mm; border-radius: .4mm;
+  background: var(--petrol); margin-right: 2mm; vertical-align: .3mm;
+}
+.referenz > h3 + p { break-before: avoid; }
+
+/* Zusammenfassung am Kapitelende („Das Wichtigste in Kürze“) */
+ul.zusammenfassung {
+  list-style: none; margin: 0 0 3mm; padding: 3mm 4mm 2mm;
+  background: var(--petrol-hell); border-left: 1mm solid var(--petrol); border-radius: 0 1.6mm 1.6mm 0;
+  break-inside: avoid;
+}
+ul.zusammenfassung li { position: relative; padding-left: 5mm; margin-bottom: 1.5mm; }
+ul.zusammenfassung li::before {
+  content: "✓"; position: absolute; left: 0; top: 0;
+  font-weight: 700; color: var(--petrol);
+}
+
+/* FLOW 8: hohe Bildschirmfotos (aufgeklappte Kanäle, Mini-Regler) dürfen mehr Höhe nutzen */
+img.screenshot.hoch { max-height: 168mm; }
+img.screenshot.schmal { max-height: 90mm; }

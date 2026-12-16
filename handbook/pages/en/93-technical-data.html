@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appendix – Technical data</title>
+<link rel="stylesheet" href="../../css/handbook.css">
+</head>
+<body>
+<main>
+<section class="anhang referenz" data-kurztitel="Appendix {{buchstabe}} · Technical data">
+  <h1><span class="buchstabe">{{buchstabe}}</span>Technical data</h1>
+  <p>A selection of the manufacturer’s data about the mixer, as far as it is useful for working with the app, and the value ranges of the controls.</p>
+
+  <h3>Mixer</h3>
+  <table>
+    <thead><tr><th>Property</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Conversion</td><td>24 bit, 48 kHz</td></tr>
+      <tr><td>Latency from input to output</td><td>0.6 milliseconds</td></tr>
+      <tr><td>Microphone inputs 1 and 2</td><td>XLR, balanced, 48 V switchable</td></tr>
+      <tr><td>Inputs 3 and 4</td><td>Combo socket XLR and 6.3 mm jack, no phantom power</td></tr>
+      <tr><td>Inputs 5 and 7</td><td>6.3 mm jack, line</td></tr>
+      <tr><td>Inputs 6 and 8</td><td>6.3 mm jack, high impedance for guitar and bass</td></tr>
+      <tr><td>Main outputs</td><td>2 × XLR, balanced</td></tr>
+      <tr><td>Monitor outputs</td><td>2 × 6.3 mm jack, balanced</td></tr>
+      <tr><td>Headphones</td><td>6.3 mm stereo jack</td></tr>
+      <tr><td>USB audio</td><td>USB 2.0, type B socket, 24 bit, 48 kHz</td></tr>
+      <tr><td>Bluetooth</td><td>Version 4.0, audio over A2DP, range up to 12 m without obstacles</td></tr>
+      <tr><td>Power supply</td><td>Micro USB, 5 V, 2 A</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Value ranges in the app</h3>
+  <table>
+    <thead><tr><th>Control</th><th>Range</th></tr></thead>
+    <tbody>
+      <tr><td>Gain</td><td>−20 to +60 dB, steps of 0.5 dB</td></tr>
+      <tr><td>Low cut</td><td>20 to 600 Hz</td></tr>
+      <tr><td>Compressor</td><td>0 to 100 %</td></tr>
+      <tr><td>Equalizer, gain</td><td>−15 to +15 dB</td></tr>
+      <tr><td>Equalizer, frequency (inputs)</td><td>20 Hz to 20 kHz</td></tr>
+      <tr><td>Equalizer, Q factor (inputs)</td><td>0.3 to 10</td></tr>
+      <tr><td>9-band equalizer</td><td>62, 125, 250, 500 Hz, 1, 2, 4, 8, 16 kHz, −15 to +15 dB each</td></tr>
+      <tr><td>Faders, sends, headphones</td><td>−∞ to +10 dB</td></tr>
+      <tr><td>Pan and balance</td><td>fully left to fully right</td></tr>
+      <tr><td>Limiter</td><td>−30 to 0 dB</td></tr>
+      <tr><td>Delay of the outputs</td><td>0 to 100 ms</td></tr>
+      <tr><td>Effect, knob</td><td>0 to 100 %</td></tr>
+      <tr><td>Tempo</td><td>30 to 300 BPM</td></tr>
+      <tr><td>Snapshots</td><td>15 slots, names up to 20 characters</td></tr>
+      <tr><td>Channel names</td><td>up to 20 characters</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The app</h3>
+  <table>
+    <thead><tr><th>Property</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Platform</td><td>Linux with KDE Plasma, Wayland or X11</td></tr>
+      <tr><td>Languages</td><td>German and English, following the system</td></tr>
+      <tr><td>Connection</td><td>Bluetooth Low Energy through the Bluetooth service of the system (BlueZ)</td></tr>
+      <tr><td>Construction</td><td>Rust (Tauri) with an interface in TypeScript and React</td></tr>
+      <tr><td>Level meter</td><td>about three values per second from the mixer, smoothed in the app</td></tr>
+      <tr><td>Licence</td><td>GPL-3.0</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+</body>
+</html>

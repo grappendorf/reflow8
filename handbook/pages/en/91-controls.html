@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appendix – Controls at a glance</title>
+<link rel="stylesheet" href="../../css/handbook.css">
+</head>
+<body>
+<main>
+<section class="anhang referenz" data-kurztitel="Appendix {{buchstabe}} · Controls at a glance">
+  <h1><span class="buchstabe">{{buchstabe}}</span>Controls at a glance</h1>
+
+  <h3>Controls</h3>
+  <table>
+    <thead><tr><th>Action</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td>Drag</td><td>Change the value</td></tr>
+      <tr><td><kbd>Shift</kbd> + drag</td><td>Adjust faders and knobs finely</td></tr>
+      <tr><td>Double-click</td><td>Default: levels 0 dB, pan centre, equalizer 0 dB, low cut 80 Hz, tempo 120</td></tr>
+      <tr><td>Mouse wheel</td><td>Adjust in small steps</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Channel strips</h3>
+  <table>
+    <thead><tr><th>Action</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td>Click the header of a channel strip</td><td>Unfold or fold the channel</td></tr>
+      <tr><td>Click the title of the unfolded view</td><td>Fold</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Close the unfolded view or the mini fader</td></tr>
+      <tr><td>Click beside the unfolded view</td><td>Fold</td></tr>
+      <tr><td><span class="knopf">▮▮</span> in the header of an output</td><td>Switch the level meter to this output</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Large equalizer</h3>
+  <table>
+    <thead><tr><th>Action</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td>Drag a point</td><td>Frequency (horizontal) and gain (vertical). Only the gain on the 9-band equalizer.</td></tr>
+      <tr><td>Mouse wheel over a point</td><td>Change the Q factor (inputs only)</td></tr>
+      <tr><td>Double-click a point</td><td>Gain to 0 dB</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Snapshots</h3>
+  <table>
+    <thead><tr><th>Action</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td>Click a slot</td><td>Select the slot</td></tr>
+      <tr><td>Double-click a used slot</td><td>Load at once</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Tray icon</h3>
+  <table>
+    <thead><tr><th>Action</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td>Left click</td><td>Open or close the mini fader</td></tr>
+      <tr><td>Middle click</td><td>Mute or unmute the main mix</td></tr>
+      <tr><td>Mouse wheel</td><td>Main mix louder or quieter</td></tr>
+      <tr><td>Right click</td><td>Menu</td></tr>
+    </tbody>
+  </table>
+
+  <h3>On the mixer</h3>
+  <table>
+    <thead><tr><th>Action on the device</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td>MENU, then Bluetooth pairing, PAIR APP</td><td>Pairing mode for a control app</td></tr>
+      <tr><td>MENU, then Bluetooth pairing, PAIR AUDIO</td><td>Pairing mode for music from the phone</td></tr>
+      <tr><td>MON 1 and MON 2 at the same time</td><td>EZ GAIN: set input levels automatically</td></tr>
+      <tr><td>Hold MAIN</td><td>Set gain by hand and switch 48 V</td></tr>
+      <tr><td>MUTE, short</td><td>Mute both effects</td></tr>
+      <tr><td>MUTE, long</td><td>ALL MUTE: mute all inputs</td></tr>
+      <tr><td>FX 1, FX 2, MON 1, MON 2, MAIN</td><td>Choose what the faders on the device currently stand for</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Commands</h3>
+  <table>
+    <thead><tr><th>Command</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td><code>scripts/install.sh</code></td><td>Install and add to the start menu</td></tr>
+      <tr><td><code>scripts/install.sh --uninstall</code></td><td>Remove again</td></tr>
+      <tr><td><code>scripts/build.sh</code></td><td>Only build the AppImage</td></tr>
+      <tr><td><code>scripts/start.sh</code></td><td>Start from the project</td></tr>
+      <tr><td><code>scripts/handbook.sh</code></td><td>Build this handbook</td></tr>
+      <tr><td><code>Reflow8.AppImage --minimized</code></td><td>Start in the tray only</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+</body>
+</html>

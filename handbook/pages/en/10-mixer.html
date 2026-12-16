@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter 1 – The mixer</title>
+<link rel="stylesheet" href="../../css/handbook.css">
+</head>
+<body>
+<main>
+<section class="kapitel" data-nr="1" data-titel="The mixer" data-kurztitel="The mixer">
+  <p>Before we get to the app, the device deserves a look. Once you know which connectors the FLOW 8 has and which path the sound takes through it, the controls of the app explain themselves.</p>
+
+  <h2>The inputs</h2>
+  <p>The mixer has eight analogue inputs and one digital input. In the app they appear as seven channel strips, because two pairs of inputs each form one stereo channel.</p>
+  <table class="zusammen">
+    <thead><tr><th>Channel</th><th>Connector</th><th>Meant for</th></tr></thead>
+    <tbody>
+      <tr><td>1 and 2</td><td>XLR</td><td>Microphones. Only these two provide <strong>phantom power</strong> (48 volts) for condenser microphones.</td></tr>
+      <tr><td>3 and 4</td><td>Combo socket (XLR or jack)</td><td>Dynamic microphones or devices with line level. No phantom power.</td></tr>
+      <tr><td>5/6</td><td>two jacks</td><td>One stereo device, such as a keyboard. Used separately: socket 5 for a mono line source, socket 6 for guitar or bass (high impedance).</td></tr>
+      <tr><td>7/8</td><td>two jacks</td><td>Like 5/6: a stereo pair, or socket 7 for line and socket 8 for guitar or bass.</td></tr>
+      <tr><td>USB/BT</td><td>no plug</td><td>Sound from the computer over USB or from the phone over Bluetooth.</td></tr>
+    </tbody>
+  </table>
+  <aside class="kasten achtung">
+    <div class="kasten-titel">Caution</div>
+    <p>A condenser microphone on channel 3 or 4 stays silent, because there is no phantom power. It needs its own power supply, or one of the channels 1 and 2.</p>
+  </aside>
+
+  <h2>The outputs</h2>
+  <table class="zusammen">
+    <thead><tr><th>Output</th><th>Connector</th><th>What comes out</th></tr></thead>
+    <tbody>
+      <tr><td>MAIN L and R</td><td>two XLR</td><td>The finished stereo mix, the <strong>main mix</strong>. It goes to the speakers.</td></tr>
+      <tr><td>MONITOR SEND 1 and 2</td><td>two jacks</td><td>Two separate mixes, for example for stage monitors or the musicians’ headphone amplifiers.</td></tr>
+      <tr><td>PHONES</td><td>stereo jack</td><td>Headphones for listening in.</td></tr>
+      <tr><td>USB AUDIO</td><td>USB type B</td><td>Sound to and from the computer, and firmware updates.</td></tr>
+    </tbody>
+  </table>
+  <p>There is also the FOOTSW socket for a footswitch (chapters 6 and 7) and the power input DC IN, a micro USB socket. The mixer runs on the supplied power adapter or on a USB power bank.</p>
+
+  <h2>The path of the sound</h2>
+  <p>Every input passes through the same chain inside the mixer. The app shows this chain from top to bottom in each channel strip:</p>
+  <ol class="schritte">
+    <li><strong>Preamp.</strong> It raises the weak signal of a microphone or instrument to working level. The control is called gain.</li>
+    <li><strong>Low cut.</strong> A filter removes deep rumble.</li>
+    <li><strong>Compressor.</strong> It turns loud passages down and so evens out the volume.</li>
+    <li><strong>Equalizer.</strong> Four bands shape the sound.</li>
+    <li><strong>Distribution.</strong> The finished channel signal goes to five destinations, each with its own level: the main mix, monitor 1, monitor 2, effect 1 and effect 2.</li>
+  </ol>
+  <p>These five destinations are called <strong>buses</strong>. A bus is a collecting line: it takes as much from each channel as that channel’s level for this bus allows, and mixes everything together. The main mix (MAIN) is the most important bus. The two monitor buses lead to the MONITOR SEND sockets. The two effect buses lead to the built-in effect units, whose result flows back into the main mix and, if you like, into the monitors.</p>
+  <p>The level of a channel in the main mix is its large fader. The levels into the other four buses are called <strong>sends</strong>, because the channel “sends” a part of its signal there.</p>
+  <aside class="kasten">
+    <div class="kasten-titel">Note</div>
+    <p>The device has only one set of faders. The buttons FX 1, FX 2, MON 1, MON 2 and MAIN switch what the faders currently stand for: the main mix or the sends into one of the other buses. The app does not need this switching. It shows all five levels of every channel at the same time.</p>
+  </aside>
+
+  <h2>Bluetooth twice</h2>
+  <p>The mixer shows up on Bluetooth as two devices:</p>
+  <ul>
+    <li><strong>“FLOW 8 LE”</strong> is the remote control. Control apps use it to talk to the mixer, and so does this app. It is a power-saving kind of Bluetooth (Bluetooth Low Energy).</li>
+    <li><strong>“FLOW 8 Audio”</strong> is for music. A phone uses it to play sound on the USB/BT channel.</li>
+  </ul>
+  <p>The two work independently. But only <em>one</em> device can control the mixer at a time, and only <em>one</em> can send music. As long as the manufacturer’s phone app is connected, the desktop app cannot reach the mixer, and vice versa. Two small lights on the mixer show the state: APP is lit when a control app is connected, AUDIO when music is paired over Bluetooth.</p>
+
+  <h2>What stays on the device</h2>
+  <p>Some functions exist only on the mixer itself, not remotely:</p>
+  <ul>
+    <li><strong>EZ GAIN.</strong> The mixer sets the level of an input by itself while you sing or play. Press MON 1 and MON 2 on the device at the same time, choose the channel with SELECT/ADJUST and start, play for seven to ten seconds, then finish. The result then appears in the app as well.</li>
+    <li><strong>ALL MUTE.</strong> Holding the MUTE button mutes all inputs, including the Bluetooth channel. Handy for changing cables without a pop. A short press cancels it.</li>
+    <li><strong>Pairing.</strong> The pairing mode for apps and for music is started in the menu of the mixer (chapter 2).</li>
+  </ul>
+
+  <h2>Key points</h2>
+  <ul class="zusammenfassung">
+    <li>Seven channel strips: four mono inputs, two stereo pairs and the digital channel USB/BT.</li>
+    <li>Only channels 1 and 2 have phantom power.</li>
+    <li>Every channel distributes its signal to five buses: main mix, two monitors, two effects.</li>
+    <li>The mixer has two Bluetooth sides: “FLOW 8 LE” for control, “FLOW 8 Audio” for music.</li>
+    <li>Only one device can control the mixer at a time.</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

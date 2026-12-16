@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter 6 – Effects</title>
+<link rel="stylesheet" href="../../css/handbook.css">
+</head>
+<body>
+<main>
+<section class="kapitel" data-nr="6" data-titel="Effects" data-kurztitel="Effects">
+  <p>The mixer contains two effect units. They add reverb, echo or floating sounds. This chapter explains how the signal gets in and out again and what can be set on the effects.</p>
+
+  <h2>How effects work in the mixer</h2>
+  <p>An effect does not sit in the channel but next to it, on a bus of its own. The path has three stations:</p>
+  <ol class="schritte">
+    <li><strong>In.</strong> Each input sends a part of its signal into the effect with its send FX 1 or FX 2.</li>
+    <li><strong>Processing.</strong> The effect unit turns this into reverb or echo – only the effect itself, without the original.</li>
+    <li><strong>Back.</strong> This effect signal is added to the main mix and, if you like, to the monitors. The fader of the effect sets its volume.</li>
+  </ol>
+  <p>All the while, the dry original runs unchanged through the channel fader into the main mix. So the send sets <em>how much</em> effect a single channel gets. The effect fader sets how loud the effect is <em>overall</em>. All channels that use the same effect sound as if they were in the same room.</p>
+  <p>The two units have different jobs: <strong>FX 1</strong> mainly makes reverb, <strong>FX 2</strong> mainly delay and echo. Both also have flanger and chorus.</p>
+
+  <h2>Choosing an effect</h2>
+  <p>Each effect unit has 16 fixed programs. The channel strip lists them as buttons; in a narrow window it shows only the chosen program. The unfolded view always shows all 16 as tiles, each with the name of its main control.</p>
+  <figure class="abbildung">
+    <img class="screenshot" src="../img/screens/fx-presets.png" alt="Sixteen effect tiles of FX 2">
+    <figcaption>The 16 programs of FX 2. The chosen one is highlighted</figcaption>
+  </figure>
+  <p>A click selects the program. The name of the chosen effect then stands in the header of the channel strip. The display on the mixer shows the same name.</p>
+
+  <h2>The settings of an effect</h2>
+  <figure class="abbildung">
+    <img class="screenshot hoch" src="../img/screens/detail-fx2.png" alt="Unfolded effect FX 2">
+    <figcaption>FX 2 unfolded: selection, settings, returns and the inputs into this effect</figcaption>
+  </figure>
+  <p>Each program has exactly two settings. What they mean depends on the program, and the app labels them accordingly:</p>
+  <ul>
+    <li>A <strong>knob</strong> from 0 to 100 percent for the main property.</li>
+    <li>A <strong>switch</strong> with two positions for the character.</li>
+  </ul>
+  <table class="zusammen">
+    <thead><tr><th>Knob</th><th>What it changes</th></tr></thead>
+    <tbody>
+      <tr><td><span class="knopf">Decay</span></td><td>The reverb time: how long the reverb takes to fade. Short sounds like a small room, long like a hall.</td></tr>
+      <tr><td><span class="knopf">Feedback</span></td><td>How many repeats a delay makes before it dies away.</td></tr>
+      <tr><td><span class="knopf">Filter</span></td><td>How strongly the repeats of an echo are filtered, that is, how dull or clear they sound.</td></tr>
+      <tr><td><span class="knopf">Mod Speed</span></td><td>How fast the flanger swings.</td></tr>
+      <tr><td><span class="knopf">Density</span></td><td>How dense and full the chorus sounds.</td></tr>
+    </tbody>
+  </table>
+  <table class="zusammen">
+    <thead><tr><th>Switch</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Instrument / Vocal</td><td>Reverb tuned for instruments or for voice</td></tr>
+      <tr><td>Dull / Bright</td><td>dull or bright sound</td></tr>
+      <tr><td>Less Bass / More Bass</td><td>less or more low end in the reverb</td></tr>
+      <tr><td>Pre-D Off / Pre-D On</td><td>without or with <strong>pre-delay</strong>, a short pause before the reverb. It keeps the original clear.</td></tr>
+      <tr><td>Small / Large</td><td>smaller or larger room</td></tr>
+      <tr><td>Soft / Strong</td><td>gentle or strong echo</td></tr>
+      <tr><td>Wide / Narrow</td><td>wide or narrow in the stereo image</td></tr>
+      <tr><td>Mono / Stereo</td><td>flanger in the centre or across the whole width</td></tr>
+      <tr><td>Trem Off / Trem On</td><td>chorus without or with <strong>tremolo</strong>, a pulsing of the volume</td></tr>
+    </tbody>
+  </table>
+
+  <h2>All programs</h2>
+  <h3 class="system">FX 1: reverb and modulation</h3>
+  <table class="zusammen">
+    <thead><tr><th>No.</th><th>Program</th><th>Knob</th><th>Switch</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Ambience</td><td>Decay</td><td>Instrument / Vocal</td></tr>
+      <tr><td>2</td><td>Perc-Rev1</td><td>Decay</td><td>Dull / Bright</td></tr>
+      <tr><td>3</td><td>Perc-Rev2</td><td>Decay</td><td>Dull / Bright</td></tr>
+      <tr><td>4</td><td>Guit-Rev1</td><td>Decay</td><td>Less Bass / More Bass</td></tr>
+      <tr><td>5</td><td>Guit-Rev2</td><td>Decay</td><td>Less Bass / More Bass</td></tr>
+      <tr><td>6</td><td>Chamber</td><td>Decay</td><td>Pre-D Off / Pre-D On</td></tr>
+      <tr><td>7</td><td>Room</td><td>Decay</td><td>Instrument / Vocal</td></tr>
+      <tr><td>8</td><td>Concert</td><td>Decay</td><td>Instrument / Vocal</td></tr>
+      <tr><td>9</td><td>Church</td><td>Decay</td><td>Instrument / Vocal</td></tr>
+      <tr><td>10</td><td>Cathedral</td><td>Decay</td><td>Small / Large</td></tr>
+      <tr><td>11</td><td>Temple</td><td>Decay</td><td>Pre-D Off / Pre-D On</td></tr>
+      <tr><td>12</td><td>Stadium</td><td>Decay</td><td>Pre-D Off / Pre-D On</td></tr>
+      <tr><td>13</td><td>Flanger</td><td>Mod Speed</td><td>Mono / Stereo</td></tr>
+      <tr><td>14</td><td>Soft Chor</td><td>Density</td><td>Trem Off / Trem On</td></tr>
+      <tr><td>15</td><td>Warm Chor</td><td>Density</td><td>Trem Off / Trem On</td></tr>
+      <tr><td>16</td><td>Deep Chor</td><td>Density</td><td>Trem Off / Trem On</td></tr>
+    </tbody>
+  </table>
+  <p>Programs 1 to 12 are reverb rooms, roughly sorted from small to large. “Perc-Rev” is meant for percussion, “Guit-Rev” for guitar.</p>
+  <h3 class="system">FX 2: delay, echo and modulation</h3>
+  <table class="zusammen">
+    <thead><tr><th>No.</th><th>Program</th><th>Knob</th><th>Switch</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Delay 1/1</td><td>Feedback</td><td>Dull / Bright</td></tr>
+      <tr><td>2</td><td>Delay 1/2</td><td>Feedback</td><td>Dull / Bright</td></tr>
+      <tr><td>3</td><td>Delay 1/3</td><td>Feedback</td><td>Dull / Bright</td></tr>
+      <tr><td>4</td><td>Delay 2/1</td><td>Feedback</td><td>Dull / Bright</td></tr>
+      <tr><td>5</td><td>Echo 1/1</td><td>Filter</td><td>Soft / Strong</td></tr>
+      <tr><td>6</td><td>Echo 1/2</td><td>Filter</td><td>Soft / Strong</td></tr>
+      <tr><td>7</td><td>Echo 1/3</td><td>Filter</td><td>Soft / Strong</td></tr>
+      <tr><td>8</td><td>Echo 2/1</td><td>Filter</td><td>Soft / Strong</td></tr>
+      <tr><td>9</td><td>Wide Echo</td><td>Filter</td><td>Wide / Narrow</td></tr>
+      <tr><td>10</td><td>Ping Pong</td><td>Filter</td><td>Wide / Narrow</td></tr>
+      <tr><td>11</td><td>Ping P 1/3</td><td>Filter</td><td>Wide / Narrow</td></tr>
+      <tr><td>12</td><td>Ping P R&gt;L</td><td>Filter</td><td>Wide / Narrow</td></tr>
+      <tr><td>13</td><td>Flanger</td><td>Mod Speed</td><td>Mono / Stereo</td></tr>
+      <tr><td>14</td><td>Soft Chor</td><td>Density</td><td>Trem Off / Trem On</td></tr>
+      <tr><td>15</td><td>Warm Chor</td><td>Density</td><td>Trem Off / Trem On</td></tr>
+      <tr><td>16</td><td>Deep Chor</td><td>Density</td><td>Trem Off / Trem On</td></tr>
+    </tbody>
+  </table>
+  <p>The numbers after delay and echo, such as 1/2 or 1/3, give the distance between repeats in relation to the tempo. “Ping Pong” makes the repeats jump between left and right.</p>
+
+  <h2>Tempo and tap</h2>
+  <p>Delays and echoes sound good when their repeats match the beat of the music. For this there is one shared <strong>tempo</strong> in beats per minute (BPM). Programs 1 to 12 of FX 2 follow it. Reverb, flanger and chorus have no tempo.</p>
+  <p>When one of these twelve programs is selected, FX 2 shows two more controls:</p>
+  <ul>
+    <li>The knob <span class="knopf">Tempo</span> sets the value directly.</li>
+    <li>Click <span class="knopf">TAP</span> in time with the music. The app works out the tempo from the distance between your clicks. Two clicks are enough, more make it more precise.</li>
+  </ul>
+  <p>The current tempo is also shown on the right of the top bar. On the mixer, the TAP button does this job.</p>
+
+  <h2>Returns, level and mute</h2>
+  <h3 class="system">Return to</h3>
+  <p>The three switches <span class="knopf">MAIN</span>, <span class="knopf">MON1</span> and <span class="knopf">MON2</span> decide where the effect signal flows back to. Usually it is only MAIN: the audience hears the reverb, the musicians on stage do not. If you want reverb on a monitor, switch on the matching monitor mix as well.</p>
+  <h3 class="system">Fader and pan</h3>
+  <p>The fader of the effect is the overall volume of the effect signal. <span class="knopf">Pan</span> moves it in the stereo image.</p>
+  <h3 class="system">MUTE</h3>
+  <p><span class="knopf">MUTE</span> silences an effect, for example for an announcement between two songs. On the mixer, a short press of the MUTE button silences both effects at once. In the app you switch each one separately.</p>
+
+  <h2>The inputs of an effect</h2>
+  <p>At the bottom of the channel strip and in the unfolded view you find all seven inputs with their send into this effect. These are the same controls as the sends FX 1 and FX 2 in the input channels (chapter 4), only gathered in one place. So you see at a glance who gets how much reverb.</p>
+
+  <h2>The footswitch</h2>
+  <p>The FOOTSW socket takes a single or double footswitch. By default, the first switch mutes both effects, and with the second you tap the tempo. The second mode changes snapshots. You choose the mode in the settings (chapter 8).</p>
+
+  <h2>Key points</h2>
+  <ul class="zusammenfassung">
+    <li>The send of a channel decides how much effect it gets. The effect fader decides how loud the effect is overall.</li>
+    <li>FX 1 is for reverb, FX 2 for delay and echo. Each has 16 programs.</li>
+    <li>Each program has one knob and one switch, labelled to match.</li>
+    <li>The tempo applies to programs 1 to 12 of FX 2 and can be tapped in with <span class="knopf">TAP</span>.</li>
+    <li>“Return to” decides whether the effect is heard only in the main mix or on the monitors too.</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>
